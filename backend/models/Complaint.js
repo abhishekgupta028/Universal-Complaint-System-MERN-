@@ -17,6 +17,11 @@ const complaintSchema = new mongoose.Schema(
       default: 'general',
       trim: true
     },
+    department: {
+      type: String,
+      default: 'Not Provided',
+      trim: true
+    },
     status: {
       type: String,
       enum: ['Pending', 'In Progress', 'Resolved'],
@@ -25,6 +30,21 @@ const complaintSchema = new mongoose.Schema(
     assignedTo: {
       type: String,
       default: null
+    },
+    imageUrl: {
+      type: String,
+      default: null
+    },
+    feedback: {
+      text: {
+        type: String,
+        trim: true,
+        default: ''
+      },
+      submittedAt: {
+        type: Date,
+        default: null
+      }
     },
     student: {
       type: mongoose.Schema.Types.ObjectId,
