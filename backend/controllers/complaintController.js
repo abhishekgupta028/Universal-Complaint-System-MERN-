@@ -69,7 +69,37 @@ const updateComplaintStatus = async (req, res) => {
       complaint
     });
   } catch (error) {
-    return res.status(500).json({ message: 'Server error while updating complaint' });
+  console.log("UPDATE ERROR:", error);
+  return res.status(500).json({ message: 'Server error while updating complaint' });
+}
+};
+
+const assignComplaint = async (req, res) => {
+  try {
+    const { assignedTo } = req.body;
+    const { id } = req.params;
+
+    if (!assignedTo) {
+      return res.status(400).json({ message: 'assignedTo is required' });
+    }
+
+    const complaint = await Complaint.findById(id);
+
+    if (!complaint) {
+      return res.status(404).json({ message: 'Complaint not found' });
+    }
+
+    complaint.assignedTo = assignedTo;
+    await complaint.save();
+
+    return res.status(200).json({
+      message: 'Complaint assigned successfully',
+      complaint
+    });
+
+  } catch (error) {
+    console.log("ASSIGN ERROR:", error);
+    return res.status(500).json({ message: 'Server error while assigning complaint' });
   }
 };
 
@@ -77,5 +107,6 @@ module.exports = {
   createComplaint,
   getMyComplaints,
   getAllComplaints,
-  updateComplaintStatus
+  updateComplaintStatus,
+  assignComplaint
 };

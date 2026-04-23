@@ -19,8 +19,12 @@ const complaintSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['pending', 'in_progress', 'resolved', 'rejected'],
-      default: 'pending'
+      enum: ['Pending', 'In Progress', 'Resolved'],
+      default: 'Pending'
+    },
+    assignedTo: {
+      type: String,
+      default: null
     },
     student: {
       type: mongoose.Schema.Types.ObjectId,
